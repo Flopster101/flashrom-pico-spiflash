@@ -253,6 +253,12 @@ programmer = {
     'srcs'    : files('programmers/dirtyjtag_spi.c'),
     'flags'   : [ '-DCONFIG_DIRTYJTAG_SPI=1' ],
   },
+  'pico_spiflash' : {
+    'deps'    : [ libusb1 ],
+    'groups'  : [ group_usb, group_external ],
+    'srcs'    : files('programmers/pico_spiflash.c', 'usbdev.c'),
+    'flags'   : [ '-DCONFIG_PICO_SPIFLASH=1' ],
+  },
   'dummy'     : {
     'srcs'    : files('programmers/dummyflasher.c'),
     'test_srcs' : files('tests/dummyflasher.c'),

@@ -361,6 +361,7 @@ All operations involving any chip access (probe/read/write/...) require the ``-p
         * ``parade_lspcon``       (for SPI flash ROMs attached to Parade Technologies LSPCONs (PS175))
         * ``mediatek_i2c_spi``    (for SPI flash ROMs attached to some Mediatek display devices accessible over I2C)
         * ``dirtyjtag_spi``       (for SPI flash ROMs attached to DirtyJTAG-compatible devices)
+        * ``pico_spiflash``       (for SPI flash ROMs attached to an RP2040 running pico-spiflash)
         * ``asm106x``             (for SPI flash ROMs attached to asm106x PCI SATA controllers)
         * ``spidriver``           (for SPI flash ROMs attached to an Excamera Labs SPIDriver)
         * ``nv_sma_spi``          (for SPI flash ROMs attached to an Nvidia System Management Agent)
@@ -1328,6 +1329,17 @@ where ``frequency`` can be ``62.5k``, ``125k``, ``250k``, ``500k``, ``1M``, ``2M
 The default is a frequency of 4 MHz.
 
 
+pico_spiflash programmer
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+An optional ``spispeed`` parameter specifies the frequency of the SPI bus.
+The value can be given in Hz, kHz, MHz, or with ``k``/``M`` suffixes. The
+default is 25 MHz. An optional ``spimode`` (0..3) selects the SPI mode and an
+optional ``serial`` selects a specific device by USB serial number. Syntax::
+
+        flashrom -p pico_spiflash:spispeed=25M:spimode=0
+
+
 dirtyjtag_spi programmer
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -1617,7 +1629,7 @@ REQUIREMENTS
         * have to be run as superuser/root
         * need raw access permission
 
-* serprog, buspirate_spi, dediprog, usbblaster_spi, ft2232_spi, pickit2_spi, ch341a_spi, digilent_spi, dirtyjtag_spi, spidriver
+* serprog, buspirate_spi, dediprog, usbblaster_spi, ft2232_spi, pickit2_spi, ch341a_spi, digilent_spi, dirtyjtag_spi, pico_spiflash, spidriver
 
         * can be run as normal user on most operating systems if appropriate device permissions are set
 

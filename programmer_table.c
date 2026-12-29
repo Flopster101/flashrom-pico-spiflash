@@ -130,6 +130,10 @@ const struct programmer_entry *const programmer_table[] = {
     &programmer_dirtyjtag_spi,
 #endif
 
+#if CONFIG_PICO_SPIFLASH == 1
+    &programmer_pico_spiflash,
+#endif
+
 #if CONFIG_SPIDRIVER == 1
     &programmer_spidriver,
 #endif
